@@ -3,12 +3,16 @@
  * public/api/logout.php — terminar sessão
  * Responsável: Samuel | Contrato: docs/api.md
  * Métodos: POST | Acesso: autenticado
- *
- * Os endpoints são FINOS: validam o pedido e delegam a lógica para src/.
- * Caminhos: require_once __DIR__ . '/../../src/ficheiro.php';
- *
- * TODO:
- *  1. Carregar helpers.php e auth.php; iniciar sessão.
- *  2. require_method(['POST']); require_login(); verify_csrf().
- *  3. logout_user() e devolver ok.
  */
+
+require_once __DIR__ . '/../../src/helpers.php';
+require_once __DIR__ . '/../../src/db.php';
+require_once __DIR__ . '/../../src/auth.php';
+
+require_method(['POST']);
+require_login();     // sem sessão -> 401
+verify_csrf();       // token inválido -> 403
+
+logout_user();
+
+json_ok(['logged_out' => true]);

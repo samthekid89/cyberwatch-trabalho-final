@@ -25,8 +25,8 @@ USE cyberwatch;
 
 -- 1) Utilizadores (passwords guardadas apenas como hash)
 INSERT INTO users (id, username, password_hash, role) VALUES
-(1, 'samuel',   '$2y$10$qrS5KfnBLh5Iqm7UaJHMoOdyrqnIAR1kJIXXDicTROQLP9I3z5BZm', 'admin'),
-(2, 'analista', '$2y$10$qrS5KfnBLh5Iqm7UaJHMoOdyrqnIAR1kJIXXDicTROQLP9I3z5BZm', 'analista');
+(1, 'samueladmin', '$2y$10$fjk.5e1DTe3JYMFA2jT5Ke9wFeFTi81pZLJ7kWTdWQASYfAjYTWw2', 'admin'),
+(2, 'pedroadmin',  '$2y$10$pySG.FnhDLtlrtumOkfuyeqE7nlwtXUd2ozB8/Q2LQaydF3B.GuKe', 'analista');
 
 -- 2) Regras de deteção (uma por tipo de ataque)
 INSERT INTO detection_rules (id, name, attack_type, threshold, time_window_seconds, enabled) VALUES
